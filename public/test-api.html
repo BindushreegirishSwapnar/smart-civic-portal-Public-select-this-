@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        button { padding: 10px 20px; margin: 10px; }
+        .result { background: #f0f0f0; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>API Test Page</h1>
+    
+    <h2>Test Login</h2>
+    <button onclick="testLogin()">Test Login (admin@civic.com)</button>
+    <div id="loginResult" class="result"></div>
+    
+    <h2>Test Register</h2>
+    <button onclick="testRegister()">Test Register (new user)</button>
+    <div id="registerResult" class="result"></div>
+    
+    <script>
+        async function testLogin() {
+            const result = document.getElementById('loginResult');
+            result.textContent = 'Testing...';
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: 'admin@civic.com',
+                        password: 'admin123'
+                    })
+                });
+                
+                const data = await response.json();
+                result.textContent = JSON.stringify(data, null, 2);
+                result.style.background = data.success ? '#d4edda' : '#f8d7da';
+            } catch (error) {
+                result.textContent = 'ERROR: ' + error.message;
+                result.style.background = '#f8d7da';
+            }
+        }
+        
+        async function testRegister() {
+            const result = document.getElementById('registerResult');
+            result.textContent = 'Testing...';
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: 'Test User',
+                        email: 'test' + Date.now() + '@test.com',
+                        phone: '1234567890',
+                        password: 'test123',
+                        address: 'Test Address',
+                        role: 'citizen'
+                    })
+                });
+                
+                const data = await response.json();
+                result.textContent = JSON.stringify(data, null, 2);
+                result.style.background = data.success ? '#d4edda' : '#f8d7da';
+            } catch (error) {
+                result.textContent = 'ERROR: ' + error.message;
+                result.style.background = '#f8d7da';
+            }
+        }
+    </script>
+</body>
+</html>

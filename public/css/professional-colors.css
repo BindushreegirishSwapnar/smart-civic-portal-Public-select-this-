@@ -1,0 +1,169 @@
+/* Professional Color Scheme for Smart Civic Portal */
+
+:root {
+    /* Primary Colors - Professional Blues */
+    --primary-dark: #1e3a8a;      /* Deep Blue */
+    --primary: #2563eb;            /* Royal Blue */
+    --primary-light: #3b82f6;      /* Sky Blue */
+    
+    /* Secondary Colors - Corporate Greens */
+    --secondary-dark: #065f46;     /* Forest Green */
+    --secondary: #059669;          /* Emerald Green */
+    --secondary-light: #10b981;    /* Light Green */
+    
+    /* Accent Colors */
+    --accent-orange: #f59e0b;      /* Amber */
+    --accent-teal: #0d9488;        /* Teal */
+    
+    /* Neutral Colors */
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    
+    /* Status Colors */
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Professional Gradient Backgrounds */
+.gradient-primary {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+}
+
+.gradient-secondary {
+    background: linear-gradient(135deg, var(--secondary-dark) 0%, var(--secondary) 100%);
+}
+
+.gradient-professional {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #0d9488 100%);
+}
+
+.gradient-subtle {
+    background: linear-gradient(135deg, var(--gray-50) 0%, var(--gray-100) 100%);
+}
+
+/* Button Styles */
+.btn-professional-primary {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    border: none;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+}
+
+.btn-professional-primary:hover {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.btn-professional-secondary {
+    background: linear-gradient(135deg, var(--secondary-dark) 0%, var(--secondary) 100%);
+    color: white;
+    border: none;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-professional-secondary:hover {
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-light) 100%);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+/* Card Styles */
+.card-professional {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+}
+
+.card-professional-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: white;
+    border-radius: 12px 12px 0 0;
+    padding: 2rem;
+}
+
+/* Text Colors */
+.text-professional-primary { color: var(--primary); }
+.text-professional-secondary { color: var(--secondary); }
+.text-professional-dark { color: var(--gray-800); }
+.text-professional-muted { color: var(--gray-600); }
+
+/* Background Colors */
+.bg-professional-light { background-color: var(--gray-50); }
+.bg-professional-white { background-color: white; }
+.bg-professional-primary { background-color: var(--primary); }
+.bg-professional-secondary { background-color: var(--secondary); }
+
+/* Alert Styles */
+.alert-professional-success {
+    background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+    color: white;
+    border: none;
+}
+
+.alert-professional-danger {
+    background: linear-gradient(135deg, #b91c1c 0%, #ef4444 100%);
+    color: white;
+    border: none;
+}
+
+.alert-professional-info {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    color: white;
+    border: none;
+}
+
+/* Form Elements */
+.form-control-professional {
+    border: 2px solid var(--gray-300);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-control-professional:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    outline: none;
+}
+
+/* Badge Styles */
+.badge-professional-primary {
+    background: var(--primary);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+}
+
+.badge-professional-success {
+    background: var(--success);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+}
+
+.badge-professional-warning {
+    background: var(--warning);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+}

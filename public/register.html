@@ -1,0 +1,373 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Smart Civic Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/large-fonts.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #0d9488 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            padding: 2rem 0;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .particle {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite;
+            pointer-events: none;
+        }
+
+        .particle:nth-child(1) { width: 80px; height: 80px; top: 10%; left: 5%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 60px; height: 60px; top: 70%; left: 85%; animation-delay: 2s; }
+        .particle:nth-child(3) { width: 100px; height: 100px; top: 40%; left: 90%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-50px) rotate(180deg); opacity: 0.6; }
+        }
+
+        .register-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 3rem;
+            max-width: 560px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .register-header i {
+            font-size: 80px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .register-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #333;
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        .register-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+        }
+
+        textarea.form-control {
+            min-height: 90px;
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            border: none;
+            color: white;
+            padding: 1.2rem;
+            width: 100%;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+            margin-top: 1rem;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.6);
+            color: white;
+        }
+
+        .link-text {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .link-text:hover {
+            color: #1e3a8a;
+            text-decoration: underline;
+        }
+
+        .alert {
+            border-radius: 15px;
+            padding: 1.2rem;
+            font-size: 1.05rem;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #065f46 0%, #059669 100%);
+            color: white;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #b91c1c 0%, #ef4444 100%);
+            color: white;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 0.3rem;
+        }
+
+        @media (max-width: 768px) {
+            .register-container { padding: 2rem; margin: 0 1rem; }
+            .register-header h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body><div id="langSwitcher" style="position:fixed;top:16px;right:16px;z-index:9999;"></div>
+    <!-- Floating Particles -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <div class="container">
+    <div class="register-container">
+        <div class="register-header">
+            <i class="bi bi-person-plus-fill"></i>
+            <h2>Create Account</h2>
+            <p>Join Smart Civic Portal today</p>
+        </div>
+
+        <form id="registerForm">
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="bi bi-person-fill"></i> Full Name
+                </label>
+                <input type="text" class="form-control" id="name" required placeholder="Enter your full name">
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="bi bi-envelope-fill"></i> Email
+                </label>
+                <input type="email" class="form-control" id="email" required placeholder="Enter your email address">
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="bi bi-phone-fill"></i> Phone Number
+                </label>
+                <input type="tel" class="form-control" id="phone" required placeholder="10-digit phone number" pattern="[0-9]{10}">
+                <small class="text-muted">📱 Exactly 10 digits required</small>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="bi bi-key-fill"></i> Password
+                </label>
+                <input type="password" class="form-control" id="password" required minlength="6" placeholder="Minimum 6 characters">
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="bi bi-shield-lock-fill"></i> Confirm Password
+                </label>
+                <input type="password" class="form-control" id="confirmPassword" required placeholder="Re-enter your password">
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="bi bi-geo-alt-fill"></i> Address
+                </label>
+                <textarea class="form-control" id="address" required placeholder="Enter your full address" rows="2"></textarea>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">
+                    <i class="bi bi-person-badge-fill"></i> Register As
+                </label>
+                <select class="form-select" id="role" required>
+                    <option value="">Select your role</option>
+                    <option value="citizen">👤 Citizen</option>
+                    <option value="worker">👷 Worker</option>
+                    <option value="admin">👨‍💼 Admin</option>
+                </select>
+            </div>
+
+            <div id="message" class="alert" style="display:none;"></div>
+
+            <button type="submit" class="btn btn-register">
+                <i class="bi bi-person-check-fill"></i> Create Account
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <small>Already have an account? <a href="login.html" class="link-text">Login here</a></small>
+        </div>
+
+        <div class="text-center mt-3">
+            <a href="index.html" class="link-text">
+                <i class="bi bi-arrow-left-circle"></i> Back to Home
+            </a>
+        </div>
+    </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div style="position:fixed; bottom:20px; right:20px; z-index:1000;">
+        <div id="chatbotWindow" style="display:none; position:absolute; bottom:70px; right:0; width:350px; height:500px; background:white; border-radius:15px; box-shadow:0 8px 24px rgba(0,0,0,0.3); flex-direction:column;">
+            <div style="background:linear-gradient(135deg, #667eea 0%, #764ba2 100%); color:white; padding:15px; border-radius:15px 15px 0 0; display:flex; justify-content:space-between;">
+                <h6 style="margin:0;"><i class="bi bi-robot"></i> Civic Assistant</h6>
+                <button class="btn btn-sm" style="color:white;" onclick="toggleChatbot()"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div id="chatMessages" style="flex:1; overflow-y:auto; padding:15px;">
+                <div style="background:#e9ecef; padding:10px 15px; border-radius:15px; margin:10px 0;">Hi! Need help with registration?</div>
+            </div>
+            <div style="display:flex; padding:15px; border-top:1px solid #dee2e6;">
+                <input type="text" id="chatInput" placeholder="Ask me..." style="flex:1; border:1px solid #dee2e6; border-radius:20px; padding:10px 15px; margin-right:10px;" onkeypress="if(event.key==='Enter') sendMessage()">
+                <button onclick="sendMessage()" style="background:#667eea; color:white; border:none; border-radius:50%; width:40px; height:40px;"><i class="bi bi-send-fill"></i></button>
+            </div>
+        </div>
+        <button onclick="toggleChatbot()" style="width:60px; height:60px; border-radius:50%; background:linear-gradient(135deg, #667eea 0%, #764ba2 100%); color:white; border:none; font-size:24px; box-shadow:0 4px 12px rgba(0,0,0,0.3);">
+            <i class="bi bi-chat-dots-fill"></i>
+        </button>
+    </div>
+
+    <script src="js/i18n.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function toggleChatbot() {
+            const w = document.getElementById('chatbotWindow');
+            w.style.display = w.style.display === 'none' ? 'flex' : 'none';
+        }
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const messages = document.getElementById('chatMessages');
+            const msg = input.value.trim();
+            if (!msg) return;
+            messages.innerHTML += `<div style="background:#667eea; color:white; padding:10px 15px; border-radius:15px; margin:10px 0 10px auto; max-width:80%;">${msg}</div>`;
+            input.value = '';
+            setTimeout(() => {
+                let response = 'Fill all fields above to create your account!';
+                if (msg.toLowerCase().includes('phone')) response = 'Phone must be exactly 10 digits.';
+                if (msg.toLowerCase().includes('password')) response = 'Password must be at least 6 characters.';
+                if (msg.toLowerCase().includes('role')) response = 'Choose Citizen, Worker, or Admin.';
+                messages.innerHTML += `<div style="background:#e9ecef; padding:10px 15px; border-radius:15px; margin:10px 0;">${response}</div>`;
+                messages.scrollTop = messages.scrollHeight;
+            }, 500);
+        }
+    </script>
+    
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const address = document.getElementById('address').value;
+            const role = document.getElementById('role').value;
+            const messageDiv = document.getElementById('message');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            
+            // Validate passwords match
+            if (password !== confirmPassword) {
+                messageDiv.style.display = 'block';
+                messageDiv.className = 'alert alert-danger';
+                messageDiv.textContent = '❌ Passwords do not match';
+                return;
+            }
+            
+            // Validate phone
+            if (phone.length !== 10 || !/^\d+$/.test(phone)) {
+                messageDiv.style.display = 'block';
+                messageDiv.className = 'alert alert-danger';
+                messageDiv.textContent = '❌ Phone must be 10 digits';
+                return;
+            }
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating account...';
+            
+            try {
+                const response = await fetch('http://localhost:3000/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, phone, password, address, role })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    messageDiv.style.display = 'block';
+                    messageDiv.className = 'alert alert-success';
+                    messageDiv.textContent = '✅ Registration successful! Redirecting to login...';
+                    
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 2000);
+                } else {
+                    throw new Error(data.message || 'Registration failed');
+                }
+            } catch (error) {
+                messageDiv.style.display = 'block';
+                messageDiv.className = 'alert alert-danger';
+                messageDiv.textContent = '❌ ' + (error.message || 'Registration failed');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="bi bi-person-check"></i> Create Account';
+            }
+        });
+    </script>
+</body>
+</html>

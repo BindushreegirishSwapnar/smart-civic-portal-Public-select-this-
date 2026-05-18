@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Civic Portal</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;overflow-x:hidden;}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(30,58,138,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.15);padding:1rem 0;}
+.navbar-brand{font-size:1.6rem;font-weight:800;color:white!important;letter-spacing:-0.5px;}
+.navbar-brand span{color:#34d399;}
+.nav-link{color:rgba(255,255,255,0.85)!important;font-weight:500;font-size:1rem;transition:color 0.2s;}
+.nav-link:hover{color:#34d399!important;}
+.btn-nav-cta{background:linear-gradient(135deg,#059669,#0d9488);color:white!important;border-radius:50px;padding:0.5rem 1.5rem;font-weight:600;border:none;transition:transform 0.2s,box-shadow 0.2s;}
+.btn-nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(5,150,105,0.4);}
+.hero{min-height:100vh;background-image:url('images/civic-work.jpeg');background-size:cover;background-position:center top;background-repeat:no-repeat;background-attachment:fixed;background-color:#1e3a8a;position:relative;display:flex;align-items:center;}@media(max-width:768px){.hero{background-attachment:scroll;background-position:center center;}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,30,80,0.55) 0%,rgba(30,70,180,0.45) 50%,rgba(10,100,100,0.40) 100%);}
+.hero-content{position:relative;z-index:2;color:white;}
+.hero-badge{display:inline-block;background:rgba(52,211,153,0.2);border:1px solid rgba(52,211,153,0.5);color:#34d399;padding:0.4rem 1.2rem;border-radius:50px;font-size:0.9rem;font-weight:600;margin-bottom:1.5rem;letter-spacing:1px;text-transform:uppercase;}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.1;margin-bottom:1.5rem;}
+.hero h1 span{color:#34d399;}
+.hero p{font-size:1.25rem;opacity:0.9;max-width:560px;margin-bottom:2.5rem;line-height:1.7;}
+.btn-hero-primary{background:linear-gradient(135deg,#059669,#0d9488);color:white;padding:1rem 2.5rem;border-radius:50px;font-size:1.1rem;font-weight:700;border:none;text-decoration:none;display:inline-block;transition:transform 0.2s,box-shadow 0.2s;margin-right:1rem;margin-bottom:1rem;}
+.btn-hero-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(5,150,105,0.5);color:white;}
+.btn-hero-secondary{background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);color:white;padding:1rem 2.5rem;border-radius:50px;font-size:1.1rem;font-weight:600;border:2px solid rgba(255,255,255,0.4);text-decoration:none;display:inline-block;transition:all 0.2s;margin-bottom:1rem;}
+.btn-hero-secondary:hover{background:rgba(255,255,255,0.25);color:white;}
+.stats-bar{background:linear-gradient(135deg,#1e3a8a,#2563eb);padding:2.5rem 0;}
+.stat-item{text-align:center;color:white;}
+.stat-number{font-size:2.8rem;font-weight:900;color:#34d399;line-height:1;}
+.stat-label{font-size:1rem;opacity:0.85;font-weight:500;margin-top:0.3rem;}
+.features-section{padding:6rem 0;background:#f8fafc;}
+.section-title{font-size:2.5rem;font-weight:800;color:#1e3a8a;margin-bottom:0.5rem;}
+.section-subtitle{font-size:1.1rem;color:#64748b;margin-bottom:3rem;}
+.feature-card{background:white;border-radius:20px;padding:2.5rem 2rem;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.06);transition:transform 0.3s,box-shadow 0.3s;height:100%;border:1px solid #e2e8f0;}
+.feature-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(30,58,138,0.12);}
+.feature-icon{width:80px;height:80px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1.5rem;}
+.feature-card h4{font-size:1.3rem;font-weight:700;color:#1e3a8a;margin-bottom:0.75rem;}
+.feature-card p{color:#64748b;font-size:1rem;line-height:1.6;}
+.how-section{padding:6rem 0;background:white;}
+.step-card{text-align:center;padding:2rem;}
+.step-number{width:70px;height:70px;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:900;margin:0 auto 1.5rem;}
+.step-card h4{font-size:1.3rem;font-weight:700;color:#1e3a8a;margin-bottom:0.75rem;}
+.step-card p{color:#64748b;font-size:1rem;}
+.cta-section{background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 60%,#0d9488 100%);color:white;}
+.cta-split{display:grid;grid-template-columns:1fr 1fr;min-height:480px;}
+.cta-images{padding:2.5rem;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.18);}
+.img-grid-2x2{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;}
+.img-cell img{width:100%;height:155px;object-fit:cover;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.3);transition:transform 0.3s,box-shadow 0.3s;display:block;}
+.img-cell img:hover{transform:scale(1.04);box-shadow:0 10px 30px rgba(0,0,0,0.4);}
+.img-label{text-align:center;font-size:0.78rem;font-weight:600;color:rgba(255,255,255,0.9);margin-top:6px;}
+.cta-text{padding:4rem 3.5rem;display:flex;flex-direction:column;justify-content:center;text-align:left;}
+.cta-text h2{font-size:2.4rem;font-weight:900;margin-bottom:1rem;line-height:1.2;}
+.cta-text p{font-size:1.1rem;opacity:0.9;margin-bottom:2rem;line-height:1.7;}
+.cta-section-title{font-size:0.85rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#34d399;margin-bottom:0.75rem;}
+@media(max-width:768px){.cta-split{grid-template-columns:1fr;}.cta-text{padding:2.5rem 1.5rem;text-align:center;}.cta-images{padding:2rem 1.5rem;}.cta-images img{height:120px;}}
+footer{background:#0f172a;color:rgba(255,255,255,0.7);padding:3rem 0 1.5rem;}
+footer .brand{font-size:1.4rem;font-weight:800;color:white;margin-bottom:0.5rem;}
+footer .brand span{color:#34d399;}
+footer a{color:rgba(255,255,255,0.6);text-decoration:none;transition:color 0.2s;}
+footer a:hover{color:#34d399;}
+footer hr{border-color:rgba(255,255,255,0.1);}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-building-check me-2"></i>Civic<span>Portal</span></a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-center gap-2">
+        <li class="nav-item"><a class="nav-link" href="track-complaint.html"><i class="bi bi-search me-1"></i><span data-i18n="nav_track">Track</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="complaint-map.html"><i class="bi bi-map me-1"></i><span data-i18n="nav_map">Live Map</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="admin.html"><i class="bi bi-shield me-1"></i><span data-i18n="nav_admin">Admin</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html"><i class="bi bi-person me-1"></i><span data-i18n="nav_login">Login</span></a></li>
+        <li class="nav-item"><a class="btn-nav-cta nav-link" href="submit-complaint.html"><i class="bi bi-plus-circle me-1"></i><span data-i18n="nav_raise">Raise Complaint</span></a></li>
+        <li class="nav-item" id="langSwitcher"></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="row align-items-center min-vh-100 py-5">
+      <div class="col-lg-7 pt-5">
+        <div class="hero-badge"><i class="bi bi-shield-check me-2"></i><span data-i18n="hero_badge">Smart City Initiative</span></div>
+        <h1><span data-i18n="hero_title1">Your City.</span><br><span data-i18n="hero_title2">Your</span> <span style="color:#34d399;" data-i18n="hero_title3">Voice.</span><br><span data-i18n="hero_title4">Real Change.</span></h1>
+        <p data-i18n="hero_desc">Report civic issues, track resolutions in real-time, and help build a better city for everyone.</p>
+        <div>
+          <a href="submit-complaint.html" class="btn-hero-primary"><i class="bi bi-plus-circle me-2"></i><span data-i18n="btn_raise">Raise a Complaint</span></a>
+          <a href="track-complaint.html" class="btn-hero-secondary"><i class="bi bi-search me-2"></i><span data-i18n="btn_track">Track Status</span></a>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+        <div style="background:rgba(255,255,255,0.1);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.2);border-radius:24px;padding:2rem;width:100%;max-width:360px;">
+          <div class="d-flex align-items-center mb-3">
+            <div style="width:12px;height:12px;background:#34d399;border-radius:50%;margin-right:8px;"></div>
+            <span style="color:rgba(255,255,255,0.9);font-weight:600;font-size:0.95rem;" data-i18n="live_status">Live Portal Status</span>
+          </div>
+          <div style="color:white;">
+            <div class="d-flex justify-content-between py-2 border-bottom" style="border-color:rgba(255,255,255,0.15)!important;">
+              <span style="opacity:0.8;" data-i18n="live_total">Total Complaints</span><strong id="heroTotal" style="color:#34d399;">-</strong>
+            </div>
+            <div class="d-flex justify-content-between py-2 border-bottom" style="border-color:rgba(255,255,255,0.15)!important;">
+              <span style="opacity:0.8;" data-i18n="live_resolved">Resolved</span><strong id="heroResolved" style="color:#34d399;">-</strong>
+            </div>
+            <div class="d-flex justify-content-between py-2">
+              <span style="opacity:0.8;" data-i18n="live_pending">Pending</span><strong id="heroPending" style="color:#fbbf24;">-</strong>
+            </div>
+          </div>
+          <a href="complaint-map.html" class="btn w-100 mt-3" style="background:rgba(52,211,153,0.2);border:1px solid rgba(52,211,153,0.4);color:#34d399;font-weight:600;border-radius:12px;"><i class="bi bi-map me-2"></i><span data-i18n="btn_map">View Live Map</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="stats-bar">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-number" id="statTotal">0</div><div class="stat-label" data-i18n="stat_total">Total Complaints</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-number" id="statResolved">0</div><div class="stat-label" data-i18n="stat_resolved">Resolved</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-number" id="statPending">0</div><div class="stat-label" data-i18n="stat_pending">Pending</div></div></div>
+      <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-number">24/7</div><div class="stat-label" data-i18n="stat_available">Always Available</div></div></div>
+    </div>
+  </div>
+</section>
+<section class="features-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title" data-i18n="feat_title">Everything You Need</h2>
+      <p class="section-subtitle" data-i18n="feat_subtitle">A complete platform to report, track, and resolve civic issues</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);"><i class="bi bi-megaphone" style="color:#2563eb;"></i></div><h4 data-i18n="feat1_title">Easy Reporting</h4><p data-i18n="feat1_desc">Submit complaints with photos, voice recordings, and GPS location in under 2 minutes.</p></div></div>
+      <div class="col-md-4"><div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);"><i class="bi bi-graph-up" style="color:#059669;"></i></div><h4 data-i18n="feat2_title">Real-Time Tracking</h4><p data-i18n="feat2_desc">Track your complaint status from submission to resolution with live updates.</p></div></div>
+      <div class="col-md-4"><div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#ccfbf1,#99f6e4);"><i class="bi bi-map" style="color:#0d9488;"></i></div><h4 data-i18n="feat3_title">Live City Map</h4><p data-i18n="feat3_desc">View all complaints on an interactive map with heatmaps and category filters.</p></div></div>
+      <div class="col-md-4"><div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#fef3c7,#fde68a);"><i class="bi bi-mic" style="color:#d97706;"></i></div><h4 data-i18n="feat4_title">Voice Recording</h4><p data-i18n="feat4_desc">Record your complaint by voice for faster and easier submission.</p></div></div>
+      <div class="col-md-4"><div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);"><i class="bi bi-robot" style="color:#7c3aed;"></i></div><h4 data-i18n="feat5_title">AI Chatbot</h4><p data-i18n="feat5_desc">Get instant answers and guidance from our smart civic assistant 24/7.</p></div></div>
+      <div class="col-md-4"><div class="feature-card"><div class="feature-icon" style="background:linear-gradient(135deg,#fee2e2,#fecaca);"><i class="bi bi-shield-check" style="color:#dc2626;"></i></div><h4 data-i18n="feat6_title">Admin Dashboard</h4><p data-i18n="feat6_desc">Powerful tools for officials to manage, prioritize, and resolve complaints efficiently.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="how-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="section-title" data-i18n="how_title">How It Works</h2>
+      <p class="section-subtitle" data-i18n="how_subtitle">Get your civic issues resolved in 3 simple steps</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="step-card"><div class="step-number">1</div><h4 data-i18n="step1_title">Report the Issue</h4><p data-i18n="step1_desc">Submit your complaint with photos, location, and description.</p></div></div>
+      <div class="col-md-4"><div class="step-card"><div class="step-number">2</div><h4 data-i18n="step2_title">Track Progress</h4><p data-i18n="step2_desc">Monitor your complaint status in real-time.</p></div></div>
+      <div class="col-md-4"><div class="step-card"><div class="step-number">3</div><h4 data-i18n="step3_title">Issue Resolved</h4><p data-i18n="step3_desc">Receive confirmation when your complaint is resolved.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="cta-section">
+  <div class="cta-split">
+    <!-- Left: 2x2 image grid -->
+    <div class="cta-images">
+      <div class="img-grid-2x2">
+        <div class="img-cell">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop" alt="Water Leakage" onerror="this.src='https://via.placeholder.com/400x300/1e3a8a/white?text=Water+Leakage'">
+          <div class="img-label"><i class="bi bi-droplet-fill me-1"></i>Water Leakage</div>
+        </div>
+        <div class="img-cell">
+          <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=400&h=300&fit=crop" alt="Garbage" onerror="this.src='https://via.placeholder.com/400x300/1e3a8a/white?text=Garbage'">
+          <div class="img-label"><i class="bi bi-trash-fill me-1"></i>Garbage</div>
+        </div>
+        <div class="img-cell">
+          <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?w=400&h=300&fit=crop" alt="Road Damage" onerror="this.src='https://via.placeholder.com/400x300/1e3a8a/white?text=Road+Damage'">
+          <div class="img-label"><i class="bi bi-cone-striped me-1"></i>Road Damage</div>
+        </div>
+        <div class="img-cell">
+          <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=400&h=300&fit=crop" alt="Street Light" onerror="this.src='https://via.placeholder.com/400x300/1e3a8a/white?text=Street+Light'">
+          <div class="img-label"><i class="bi bi-lightning-fill me-1"></i>Street Light</div>
+        </div>
+      </div>
+    </div>
+    <!-- Right: CTA text -->
+    <div class="cta-text">
+      <div class="cta-section-title"><i class="bi bi-megaphone me-2"></i>Take Action</div>
+      <h2 data-i18n="cta_title">Ready to Make a Difference?</h2>
+      <p data-i18n="cta_desc">Join thousands of citizens making their city better, one complaint at a time. Your voice matters.</p>
+      <div>
+        <a href="submit-complaint.html" class="btn-hero-primary"><i class="bi bi-plus-circle me-2"></i><span data-i18n="cta_btn">Raise Your First Complaint</span></a>
+        <a href="complaint-map.html" class="btn-hero-secondary" style="margin-top:0.75rem;display:inline-block;"><i class="bi bi-map me-2"></i>View Live Map</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-md-4"><div class="brand">Civic<span>Portal</span></div><p style="opacity:0.7;font-size:0.95rem;">Empowering citizens to build smarter, cleaner, and better cities.</p></div>
+      <div class="col-md-2"><h6 style="color:white;font-weight:700;margin-bottom:1rem;">Quick Links</h6><div class="d-flex flex-column gap-2"><a href="index.html">Home</a><a href="submit-complaint.html">Raise Complaint</a><a href="track-complaint.html">Track Status</a><a href="complaint-map.html">Live Map</a></div></div>
+      <div class="col-md-2"><h6 style="color:white;font-weight:700;margin-bottom:1rem;">Account</h6><div class="d-flex flex-column gap-2"><a href="login.html">Login</a><a href="register.html">Register</a><a href="admin.html">Admin Panel</a></div></div>
+      <div class="col-md-4"><h6 style="color:white;font-weight:700;margin-bottom:1rem;">Contact</h6><div class="d-flex flex-column gap-2"><div><i class="bi bi-envelope me-2"></i>support@civicportal.com</div><div><i class="bi bi-telephone me-2"></i>+1 (555) 123-4567</div></div></div>
+    </div>
+    <hr>
+    <div class="text-center py-3" style="opacity:0.6;font-size:0.9rem;">&copy; 2024 Smart Civic Portal. Built for better cities.</div>
+  </div>
+</footer>
+<div id="chatbot-widget" style="position:fixed;bottom:24px;right:24px;z-index:9999;">
+  <button onclick="toggleChatbot()" style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#1e3a8a,#2563eb);border:none;color:white;font-size:1.5rem;box-shadow:0 4px 20px rgba(30,58,138,0.4);cursor:pointer;"><i class="bi bi-chat-dots"></i></button>
+  <div id="chatbot-box" style="display:none;position:absolute;bottom:75px;right:0;width:320px;background:white;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.2);overflow:hidden;">
+    <div style="background:linear-gradient(135deg,#1e3a8a,#2563eb);padding:1rem 1.25rem;color:white;display:flex;justify-content:space-between;align-items:center;">
+      <div><i class="bi bi-robot me-2"></i><strong data-i18n="chatbot_title">Civic Assistant</strong></div>
+      <button onclick="toggleChatbot()" style="background:none;border:none;color:white;font-size:1.2rem;cursor:pointer;">&times;</button>
+    </div>
+    <div id="chatbot-messages" style="height:280px;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.75rem;">
+      <div style="background:#f1f5f9;border-radius:12px 12px 12px 4px;padding:0.75rem 1rem;font-size:0.9rem;max-width:85%;">Hi! How can I help you today?</div>
+    </div>
+    <div style="padding:0.75rem;border-top:1px solid #e2e8f0;display:flex;gap:0.5rem;">
+      <input id="chatbot-input" type="text" data-i18n="chatbot_placeholder" placeholder="Type a message..." style="flex:1;border:1px solid #e2e8f0;border-radius:50px;padding:0.5rem 1rem;font-size:0.9rem;outline:none;" onkeypress="if(event.key==='Enter')sendMessage()">
+      <button onclick="sendMessage()" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);border:none;color:white;width:38px;height:38px;border-radius:50%;cursor:pointer;"><i class="bi bi-send"></i></button>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/i18n.js"></script>
+<script>
+async function loadStats(){try{const r=await fetch('/api/complaints');const d=await r.json();if(d.success){const t=d.data.length,res=d.data.filter(c=>c.status==='resolved').length,p=t-res;document.getElementById('statTotal').textContent=t;document.getElementById('statResolved').textContent=res;document.getElementById('statPending').textContent=p;document.getElementById('heroTotal').textContent=t;document.getElementById('heroResolved').textContent=res;document.getElementById('heroPending').textContent=p;}}catch(e){}}
+loadStats();
+function toggleChatbot(){const b=document.getElementById('chatbot-box');b.style.display=b.style.display==='none'?'block':'none';}
+const responses={raise:'Click "Raise a Complaint" to submit a new civic issue.',track:'Use the "Track Status" page to check your complaint progress.',map:'Visit the "Live Map" to see all complaints on an interactive city map.',login:'Click "Login" in the navbar to access your account.',hello:'Hello! How can I assist you today?',hi:'Hi there! Ask me anything about the portal.',help:'I can help with: raising complaints, tracking status, the live map, login/register.'};
+function sendMessage(){const input=document.getElementById('chatbot-input');const msg=input.value.trim();if(!msg)return;const msgs=document.getElementById('chatbot-messages');msgs.innerHTML+=`<div style="background:linear-gradient(135deg,#1e3a8a,#2563eb);color:white;border-radius:12px 12px 4px 12px;padding:0.75rem 1rem;font-size:0.9rem;max-width:85%;align-self:flex-end;margin-left:auto;">${msg}</div>`;input.value='';const lower=msg.toLowerCase();let reply="I'm not sure about that. Try asking about raising complaints, tracking, or the map.";for(const[k,v]of Object.entries(responses)){if(lower.includes(k)){reply=v;break;}}setTimeout(()=>{msgs.innerHTML+=`<div style="background:#f1f5f9;border-radius:12px 12px 12px 4px;padding:0.75rem 1rem;font-size:0.9rem;max-width:85%;">${reply}</div>`;msgs.scrollTop=msgs.scrollHeight;},400);msgs.scrollTop=msgs.scrollHeight;}
+</script>
+</body>
+</html>
